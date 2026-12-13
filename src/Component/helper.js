@@ -50,7 +50,7 @@ export const getIcon = (weatherCondition) => {
             return cloudsIcon;
         case "Drizzle":
             return drizzleIcon;
-        case "ThunderStorm":
+        case "Thunderstorm":
             return stormIcon;
         case "Snow":
             return snowIcon;

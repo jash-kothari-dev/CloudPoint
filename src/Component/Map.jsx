@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 import * as maptilersdk from '@maptiler/sdk';
 import "@maptiler/sdk/dist/maptiler-sdk.css";
 import './Map.css';
@@ -8,7 +8,7 @@ export default function Map({info}) {
     const map = useRef(null); 
     const coord = { lng: info.longitude, lat: info.latitude }; 
     const zoom = 11; 
-    maptilersdk.config.apiKey = 'ZNVyGNsaKxxOhx9NZms3'; 
+    maptilersdk.config.apiKey = import.meta.env.VITE_MAPTILER; 
     
     useEffect(() => { 
         map.current = new maptilersdk.Map({ 
