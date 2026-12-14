@@ -1,16 +1,51 @@
-# React + Vite
+# CloudPoint
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React-based weather application that lets users search for a city and view its current weather conditions along with an interactive map showing the city's location. Built with React, Vite, Material UI, and MapTiler.
 
-Currently, two official plugins are available:
+## What it does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. Loads the weather for Mumbai when the application starts.
+2. Allows users to search for another city and retrieve its current weather information.
+3. Displays temperature, feels-like temperature, humidity, pressure, wind speed, and weather conditions.
+4. Shows weather icons based on the current weather condition.
+5. Displays an interactive MapTiler map with a marker at the searched city's coordinates.
+6. Shows validation and error messages for empty or unrecognized city searches.
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React 19, JavaScript
+- **Build tool:** Vite
+- **UI:** Material UI (MUI), Emotion
+- **Maps:** MapTiler SDK
+- **Weather data:** REST weather API
 
-## Expanding the ESLint configuration
+## Project structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+CloudPoint/
+├── public/                 Static public assets
+├── src/
+│   ├── assets/              Weather condition icons and images
+│   ├── Component/
+│   │   ├── helper.js        Weather API request and icon selection
+│   │   ├── InfoBox.jsx       Weather details display
+│   │   ├── Map.jsx           MapTiler map and location marker
+│   │   ├── SearchBox.jsx     City search form
+│   │   ├── WeatherApp.jsx    Main weather application component
+│   │   └── *.css             Component styles
+│   ├── App.jsx               Root application component
+│   ├── App.css               Root styles
+│   ├── index.css             Global styles
+│   └── main.jsx              React application entry point
+├── .gitignore
+├── index.html
+├── package.json
+├── package-lock.json
+└── vite.config.js
+```
+
+## Notes
+
+- The application displays current weather data, not a multi-day forecast.
+- The default city loaded when the app starts is Mumbai.
+- A valid MapTiler API key is required for the interactive map to load.

@@ -6,7 +6,7 @@ import CompressIcon from '@mui/icons-material/Compress';
 import WaterDropIcon from '@mui/icons-material/WaterDrop';
 import AirIcon from '@mui/icons-material/Air';
 import Grid from '@mui/material/Grid';
-import "./infoBox.css"
+import "./InfoBox.css"
 import Map from "./Map.jsx";
 
 export default function InfoBox({info}) {
