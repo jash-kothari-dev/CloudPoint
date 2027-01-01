@@ -9,21 +9,30 @@ import stormIcon from "../assets/thunderstorm.png";
 
 export const getData = async (city, updateInfo) => {
     const API_URL = import.meta.env.VITE_API_URL;
-    const api_key = import.meta.env.VITE_API_KEY;
-
-    const API = `${API_URL}?q=${city}&appid=${api_key}&units=metric`;
-    try{
-        let resp = await fetch(API);
-        if(!resp.ok) {
-            if(resp.status === 404) {
+    const API_KEY = import.meta.env.VITE_API_KEY;
+    const GEO_API = import.meta.env.VITE_GEO_API;
+    
+    const geoAPI = `${GEO_API}?q=${city}&limit=1&appid=${API_KEY}`; // geocoding api
+    try {
+        // first getting coordinates of entered city by geocoding api
+        const geoInfo = await fetch(geoAPI);
+        if(!geoInfo.ok) {
+            if(geoInfo.status === 404) {
                 updateInfo(null);
                 return null;
             }
-            throw new Error(`HTTP error! Status: ${resp.status}`);
+            throw new Error(`HTTP error! Status: ${geoInfo.status}`);
         }
+        const ans = await geoInfo.json();
+        const coord = ans[0];
+        
+        // now using the coordinates fetched to get the weather data using the weather api
+        const API = `${API_URL}?lat=${coord.lat}&lon=${coord.lon}&appid=${API_KEY}&units=metric`;   // weather api
+        
+        let resp = await fetch(API);
         let jsonRes = await resp.json();
         let result = {
-            city: jsonRes.name,
+            city: city,
             country: jsonRes.sys.country,
             temperature: jsonRes.main.temp,
             humidity: jsonRes.main.humidity,

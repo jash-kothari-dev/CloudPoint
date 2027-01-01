@@ -9,7 +9,7 @@ import Alert from '@mui/material/Alert';
 import { getData } from './helper';
 
 export default function SearchBox() {
-    const {setWeatherData, city, setCity, isValid, setIsValid} = useContext(MyContext);
+    const {weatherData, setWeatherData, city, setCity, isValid, setIsValid} = useContext(MyContext);
 
     let updateInfo = (result) => {
         if(!result) {
