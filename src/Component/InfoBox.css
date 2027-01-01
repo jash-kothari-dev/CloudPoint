@@ -1,0 +1,83 @@
+.infoBox {
+    background-color: #FAF7F3;
+    padding: 0.7rem !important;
+    border-radius: 2rem !important;
+}
+.infoBox-card {
+    border-radius: 2rem !important;
+    padding: 2rem;
+}
+.map-card {
+    height: 100%;
+    border-radius: 2rem !important;
+}
+.smallBox {
+    background-color: #FAF9F6 !important;
+    border-radius: 2rem !important;
+    padding: 1rem 3rem !important;
+}
+.innerBox {
+    padding: 0 !important;
+    height: 100% !important;
+}
+.innerBox:hover {
+    background-color: #FAF9F6 !important;
+    pointer-events: none;
+    cursor: default;
+}
+.map-part {
+    height: 100%;
+    width: 100%;
+    position: relative;
+    padding-top: 159.5%;
+}
+.countryName {
+    color: #4A4036 !important;
+    font-weight: 700 !important; 
+    margin-bottom: 0 !important;
+    font-size: 6rem !important;
+}
+.dateAndTime {
+    color: #4A4036;
+    font-size: 1.1rem !important; 
+    font-weight: 700 !important;
+    opacity: 0.8;
+}
+.weatherOptions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+}
+.temperature {
+    color: #4A4036 !important;
+    font-weight: 900 !important;
+    font-size: 11rem !important;
+}
+
+@media (min-width: 800px) and (max-width: 1024px) {
+    .infoBox-card {
+        margin-top: 2%;
+    }
+    .map-part {
+        padding-top: 70%;
+    }
+}
+@media (max-width: 799px) {
+    .infoBox-card {
+        margin-top: 3%;
+    }
+    .map-part {
+        padding-top: 70%;
+    }
+    .countryName {
+        font-size: 3rem !important;
+    }
+    .dateAndTime {
+        font-size: 0.8rem !important;
+    }
+}
+@media (max-width: 400px) {
+    .temperature {
+        font-size: 9.1rem !important;
+    }   
+}
